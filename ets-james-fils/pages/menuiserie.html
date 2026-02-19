@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menuiserie - ETS James Fils</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --primary: #1a2634;
+            --secondary: #f0932b;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --light: #ecf0f1;
+            --dark: #0f1a24;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo-text span {
+            color: #f0932b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav ul li a.active {
+            color: white;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+        }
+
+        nav ul li a.btn {
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            padding: 10px 25px;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+        }
+
+        nav ul li a.btn:hover {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(240, 147, 43, 0.4);
+        }
+
+        /* Style pour le bouton Admin */
+        #adminLink {
+            background: transparent !important;
+            border: 2px solid rgba(255,255,255,0.3) !important;
+            padding: 8px 20px !important;
+            margin-left: 5px;
+        }
+
+        #adminLink:hover {
+            background: rgba(255,255,255,0.1) !important;
+            border-color: #f0932b !important;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn i {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* ========== WHATSAPP FLOAT BUTTON ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+        }
+
+        .wat-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .wat-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .breadcrumb li {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .breadcrumb li a {
+            color: #f0932b;
+            text-decoration: none;
+        }
+
+        .breadcrumb li a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== SECTION TITLE ========== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1a2634;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(240, 147, 43, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f0932b;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #f0932b;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240,147,43,0.3);
+        }
+
+        .btn-block {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            border: none;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(45deg, #128C7E, #075E54);
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* ========== MENUISERIE HERO ========== */
+        .menuiserie-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1611486212557-88be5ff6f941?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .menuiserie-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .menuiserie-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* ========== SERVICES GRID ========== */
+        #services-menuiserie {
+            padding: 80px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .service-list li:before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* ========== REALISATIONS ========== */
+        #realisations {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa;
+        }
+
+        .realisations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .realisation-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            height: 300px;
+        }
+
+        .realisation-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .realisation-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .realisation-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .realisation-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            color: white;
+            padding: 40px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .realisation-item:hover .realisation-overlay {
+            transform: translateY(0);
+        }
+
+        .realisation-overlay h3 {
+            margin: 0 0 5px;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .realisation-overlay p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .realisation-tags {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .realisation-tag {
+            background: var(--secondary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* ========== CONTACT MENUISIER ========== */
+        #contact-menuisier {
+            padding: 80px 0;
+        }
+
+        .contact-menuisier-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            height: 100%;
+        }
+
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 25px;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .detail-item:hover {
+            transform: translateX(5px);
+            background: #f0f0f0;
+        }
+
+        .detail-item i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .detail-item h4 {
+            margin: 0 0 5px;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .detail-item p {
+            margin: 0;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .detail-item.highlight {
+            background: var(--primary);
+            color: white;
+        }
+
+        .detail-item.highlight i,
+        .detail-item.highlight h4,
+        .detail-item.highlight a {
+            color: white;
+        }
+
+        .detail-item.highlight a:hover {
+            text-decoration: underline;
+        }
+
+        .phone-number-large {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .whatsapp-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .whatsapp-form h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .whatsapp-form p {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(240, 147, 43, 0.2);
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .success-message {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: slideInDown 0.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .highlighted {
+            background: linear-gradient(135deg, rgba(240, 147, 43, 0.1), rgba(230, 126, 34, 0.1));
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .phone-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+            justify-content: center;
+        }
+
+        .phone-item i {
+            font-size: 1.5rem;
+            color: #f0932b;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-logo span {
+            color: #f0932b;
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            margin-bottom: 20px;
+            color: #f0932b;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f0932b;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #f0932b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 5px;
+            }
+            
+            nav ul li a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .contact-menuisier-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 100px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 100px);
+                background: linear-gradient(135deg, #1a2634, #0f1a24);
+                padding: 30px 20px;
+                transition: all 0.4s ease;
+                z-index: 99;
+                border-right: 2px solid rgba(240, 147, 43, 0.3);
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul li a {
+                display: block;
+                text-align: center;
+                padding: 15px !important;
+                font-size: 1rem;
+                white-space: normal;
+            }
+
+            #adminLink {
+                margin-left: 0 !important;
+            }
+
+            .menuiserie-hero {
+                padding: 80px 0;
+            }
+
+            .menuiserie-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+            }
+            
+            .detail-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-item i {
+                margin-bottom: 10px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-card,
+            .whatsapp-form {
+                padding: 25px;
+            }
+            
+            .phone-number-large {
+                font-size: 1.1rem;
+            }
+
+            .menuiserie-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .logo-img {
+                height: 50px;
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            .realisations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/22890352764" class="whatsapp-float" target="_blank">
+        <img src="../assets/images/wat.jpg" alt="James" class="wat-img">
+    </a>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="ETS James Fils" class="logo-img">
+                <div class="logo-text">ETS <span>James & Fils</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="flotte.html">Notre Flotte</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="zones.html">Zones de Livraison</a></li>
+                    <li><a href="menuiserie.html" class="active">Menuiserie</a></li>
+                    <li><a href="devis.html" class="btn">Devis</a></li>
+                    <li><a href="login.html" id="adminLink">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section Menuiserie -->
+    <section class="menuiserie-hero">
+        <div class="container">
+            <h1>Service de Menuiserie Professionnelle</h1>
+            <p>Expertise en menuiserie bois et aluminium pour tous vos projets de construction et rénovation. Contactez directement notre menuisier pour vos chantiers.</p>
+            <div class="hero-btns">
+                <a href="#contact-menuisier" class="btn btn-primary">Contacter le menuisier</a>
+                <a href="devis.html" class="btn">Demander un devis transport</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Menuiserie -->
+    <section id="services-menuiserie">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services de Menuiserie</h2>
+                <p>Nous proposons une gamme complète de services de menuiserie pour répondre à tous vos besoins.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Menuiserie Bois" class="service-img">
+                    <div class="service-content">
+                        <h3>Menuiserie Bois</h3>
+                        <ul class="service-list">
+                            <li>Portes et fenêtres sur mesure</li>
+                            <li>Escaliers et rampes</li>
+                            <li>Armoires et placards</li>
+                            <li>Mobilier intérieur</li>
+                            <li>Terrasse et pergola</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Menuiserie Aluminium" class="service-img">
+                    <div class="service-content">
+                        <h3>Menuiserie Aluminium</h3>
+                        <ul class="service-list">
+                            <li>Fenêtres et portes aluminium</li>
+                            <li>Vérandas et baies vitrées</li>
+                            <li>Store et brise-soleil</li>
+                            <li>Cloisons vitrées</li>
+                            <li>Serrures et quincaillerie</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Travaux sur Chantier" class="service-img">
+                    <div class="service-content">
+                        <h3>Intervention sur Chantier</h3>
+                        <ul class="service-list">
+                            <li>Pose et installation</li>
+                            <li>Rénovation et remplacement</li>
+                            <li>Mesures et conseils techniques</li>
+                            <li>Suivi de chantier</li>
+                            <li>Dépannage urgent</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Réalisations -->
+    <section id="realisations" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Réalisations</h2>
+                <p>Découvrez quelques-uns de nos projets de menuiserie récents</p>
+            </div>
+            
+            <div class="realisations-grid">
+                <div class="realisation-item">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Porte en bois massif">
+                    <div class="realisation-overlay">
+                        <h3>Porte d'entrée en bois massif</h3>
+                        <p>Réalisée pour une villa à Lomé</p>
+                        <div class="realisation-tags">
+                            <span class="realisation-tag">Bois Massif</span>
+                            <span class="realisation-tag">Sur Mesure</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="realisation-item">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Véranda en aluminium">
+                    <div class="realisation-overlay">
+                        <h3>Véranda en aluminium</h3>
+                        <p>Extension de salon, Lomé</p>
+                        <div class="realisation-tags">
+                            <span class="realisation-tag">Aluminium</span>
+                            <span class="realisation-tag">Vitrage</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="realisation-item">
+                    <img src="../assets/images/cuisine.jpg" alt="Cuisine équipée">
+                    <div class="realisation-overlay">
+                        <h3>Cuisine équipée sur mesure</h3>
+                        <p>Meubles en bois stratifié</p>
+                        <div class="realisation-tags">
+                            <span class="realisation-tag">Cuisine</span>
+                            <span class="realisation-tag">Stratifié</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="realisation-item">
+                    <img src="../assets/images/OIP.webp" alt="Escalier moderne">
+                    <div class="realisation-overlay">
+                        <h3>Escalier moderne bois et métal</h3>
+                        <p>Design contemporain</p>
+                        <div class="realisation-tags">
+                            <span class="realisation-tag">Bois</span>
+                            <span class="realisation-tag">Métal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="realisation-item">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fenêtres aluminium">
+                    <div class="realisation-overlay">
+                        <h3>Fenêtres aluminium grande largeur</h3>
+                        <p>Immeuble de bureaux</p>
+                        <div class="realisation-tags">
+                            <span class="realisation-tag">Aluminium</span>
+                            <span class="realisation-tag">Grand Format</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="realisation-item">
+                    <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Terrasse en bois">
+                    <div class="realisation-overlay">
+                        <h3>Terrasse en bois exotique</h3>
+                        <p>Espace extérieur</p>
+                        <div class="realisation-tags">
+                            <span class="realisation-tag">Bois Exotique</span>
+                            <span class="realisation-tag">Terrasse</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Menuisier -->
+    <section id="contact-menuisier">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez Notre Menuisier</h2>
+                <p>Pour toute demande de menuiserie, contactez directement notre expert au numéro ci-dessous ou remplissez le formulaire WhatsApp.</p>
+            </div>
+            
+            <div id="successMessage" class="success-message">
+                <i class="fas fa-check-circle"></i> Votre demande a été envoyée avec succès et enregistrée dans notre système !
+            </div>
+            
+            <div class="contact-menuisier-container">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-hammer"></i>
+                        </div>
+                        <h3>Menuisier Expert</h3>
+                        <p>Spécialiste en menuiserie bois et aluminium avec plus de 15 ans d'expérience.</p>
+                        
+                        <div class="contact-details">
+                            <div class="detail-item">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <h4>Nom</h4>
+                                    <p>Mr. TAGOE Kodzovi - Maître Menuisier</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item highlight">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <h4>Téléphone Direct</h4>
+                                    <a href="tel:+22890352764" class="phone-number-large">+228 90 35 27 64</a>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Disponibilité</h4>
+                                    <p>Lundi - Samedi: 7h - 19h</p>
+                                    <p>Dimanche: Urgences seulement</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fab fa-whatsapp"></i>
+                                <div>
+                                    <h4>WhatsApp Direct</h4>
+                                    <a href="https://wa.me/22890352764" target="_blank" class="btn-whatsapp">
+                                        <i class="fab fa-whatsapp"></i> Cliquer pour discuter
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="whatsapp-form">
+                    <h3>Formulaire de Contact WhatsApp</h3>
+                    <p>Remplissez ce formulaire pour envoyer un message directement sur WhatsApp</p>
+                    
+                    <form id="whatsappForm">
+                        <div class="form-group">
+                            <label for="name">Votre Nom *</label>
+                            <input type="text" id="name" name="name" required placeholder="Votre nom complet">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Votre Téléphone *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="Votre numéro de téléphone">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="project">Type de Projet *</label>
+                            <select id="project" name="project" required>
+                                <option value="">Sélectionnez un type de projet</option>
+                                <option value="Portes/Fenêtres">Portes ou Fenêtres</option>
+                                <option value="Mobilier">Mobilier sur mesure</option>
+                                <option value="Rénovation">Rénovation</option>
+                                <option value="Véranda">Véranda ou Pergola</option>
+                                <option value="Escalier">Escalier</option>
+                                <option value="Autre">Autre projet</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Détails du Projet *</label>
+                            <textarea id="message" name="message" required placeholder="Décrivez votre projet de menuiserie en détails (dimensions, matériaux souhaités, délais, etc.)" rows="4"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fab fa-whatsapp"></i> Envoyer par WhatsApp
+                        </button>
+                        
+                        <p class="form-note">En cliquant sur "Envoyer par WhatsApp", vous serez redirigé vers WhatsApp pour envoyer votre demande directement à notre menuisier. Votre demande sera également enregistrée dans notre système.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Prêt à démarrer votre projet de menuiserie?</h2>
+                <p>Contactez directement notre menuisier pour un conseil personnalisé</p>
+                
+                <div class="highlighted">
+                    <div class="phone-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Menuisier Direct</h4>
+                            <a href="tel:+22890352764" class="phone-number-large">+228 90 35 27 64</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="tel:+22890352764" class="btn btn-primary">
+                        <i class="fas fa-phone"></i> Appeler maintenant
+                    </a>
+                    <a href="https://wa.me/22890352764" target="_blank" class="btn btn-success">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">ETS <span>James & Fils</span></div>
+                    <p>Spécialiste du transport de sable et gravier au Togo depuis plus de 10 ans. Service de menuiserie professionnelle disponible.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="services.html">Services Transport</a></li>
+                        <li><a href="flotte.html">Notre Flotte</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                        <li><a href="zones.html">Zones de Livraison</a></li>
+                        <li><a href="menuiserie.html">Menuiserie</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Transport</h4>
+                    <p><i class="fas fa-phone-alt"></i> Moov: <a href="tel:+22898844040">+228 98 84 40 40</a></p>
+                    <p><i class="fas fa-phone-alt"></i> Yas: <a href="tel:+22891304061">+228 91 30 40 61</a></p>
+                    
+                    <h4 class="mt-20">Menuiserie</h4>
+                    <p><i class="fas fa-phone-alt"></i> Direct: <a href="tel:+22890352764">+228 90 35 27 64</a></p>
+                    
+                    <p><i class="fas fa-map-marker-alt"></i> Lomé (Avéta), Togo.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 ETS James & Fils - Transport de sable et gravier. Service de menuiserie. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fonction pour générer un ID unique
+        function generateUniqueId() {
+            return Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Fonction pour sauvegarder la commande menuiserie
+        function saveMenuiserieOrder(formData) {
+            // Récupérer les commandes existantes
+            let menuiserieOrders = JSON.parse(localStorage.getItem('menuiserieOrders')) || [];
+            
+            // Créer la nouvelle commande
+            const newOrder = {
+                id: generateUniqueId(),
+                name: formData.name,
+                phone: formData.phone,
+                projectType: formData.project,
+                message: formData.message,
+                status: 'pending',
+                date: new Date().toISOString(),
+                viewed: false,
+                source: 'menuiserie_page',
+                notes: ''
+            };
+            
+            // Ajouter la nouvelle commande
+            menuiserieOrders.push(newOrder);
+            
+            // Sauvegarder dans localStorage
+            localStorage.setItem('menuiserieOrders', JSON.stringify(menuiserieOrders));
+            
+            console.log('Commande menuiserie sauvegardée:', newOrder);
+            return newOrder;
+        }
+
+        // Fonction pour afficher le message de succès
+        function showSuccessMessage() {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            
+            // Faire défiler jusqu'au message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Cacher le message après 5 secondes
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        }
+
+        // Gestion du formulaire WhatsApp
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Récupérer les valeurs du formulaire
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                project: document.getElementById('project').value,
+                message: document.getElementById('message').value
+            };
+            
+            // Sauvegarder dans localStorage
+            const savedOrder = saveMenuiserieOrder(formData);
+            
+            // Numéro du menuisier
+            const menuisierPhone = '22890352764';
+            
+            // Construire le message WhatsApp
+            const whatsappMessage = `*NOUVELLE DEMANDE MENUISERIE - ETS James & Fils*%0A%0A` +
+                                   `*ID Demande:* ${savedOrder.id}%0A` +
+                                   `*Nom:* ${formData.name}%0A` +
+                                   `*Téléphone:* ${formData.phone}%0A` +
+                                   `*Type de projet:* ${formData.project}%0A` +
+                                   `*Détails du projet:*%0A${formData.message}%0A%0A` +
+                                   `*Date de la demande:* ${new Date().toLocaleString('fr-FR')}%0A%0A` +
+                                   `_Cette demande a été enregistrée dans le système d'administration._`;
+            
+            // URL WhatsApp
+            const whatsappURL = `https://wa.me/${menuisierPhone}?text=${whatsappMessage}`;
+            
+            // Afficher le message de succès
+            showSuccessMessage();
+            
+            // Ouvrir WhatsApp après un court délai
+            setTimeout(() => {
+                window.open(whatsappURL, '_blank');
+            }, 500);
+            
+            // Réinitialiser le formulaire
+            this.reset();
+        });
+
+        // Menu mobile
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+
+        // Détecter la page active
+        const currentPage = window.location.pathname.split('/').pop() || 'menuiserie.html';
+        document.querySelectorAll('nav a').forEach(link => {
+            const href = link.getAttribute('href').split('/').pop();
+            if (href === currentPage) {
+                link.classList.add('active');
+            }
+        });
+
+        // Vérifier le nombre de commandes au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuiserieOrders = JSON.parse(localStorage.getItem('menuiserieOrders')) || [];
+            console.log('Commandes menuiserie existantes:', menuiserieOrders.length);
+            
+            // Ajouter des données de démonstration si nécessaire
+            if (menuiserieOrders.length === 0) {
+                const demoOrders = [
+                    {
+                        id: generateUniqueId(),
+                        name: "Jean Dupont",
+                        phone: "+22890123456",
+                        projectType: "Portes/Fenêtres",
+                        message: "Besoin de 3 portes en bois massif pour chambres. Dimensions standard.",
+                        status: "completed",
+                        date: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+                        viewed: true,
+                        source: 'menuiserie_page',
+                        notes: "Commande terminée, client satisfait"
+                    },
+                    {
+                        id: generateUniqueId(),
+                        name: "Marie Koné",
+                        phone: "+22892123456",
+                        projectType: "Mobilier",
+                        message: "Cuisine équipée sur mesure pour appartement. Envoyer un devis.",
+                        status: "inprogress",
+                        date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                        viewed: true,
+                        source: 'menuiserie_page',
+                        notes: "En cours de fabrication"
+                    },
+                    {
+                        id: generateUniqueId(),
+                        name: "Amadou Diallo",
+                        phone: "+22893123456",
+                        projectType: "Véranda",
+                        message: "Véranda 20m² en aluminium pour maison à Lomé.",
+                        status: "pending",
+                        date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                        viewed: false,
+                        source: 'menuiserie_page',
+                        notes: ""
+                    }
+                ];
+                
+                localStorage.setItem('menuiserieOrders', JSON.stringify(demoOrders));
+                console.log('Données de démonstration ajoutées pour menuiserie');
+            }
+        });
+    </script>
+</body>
+</html>

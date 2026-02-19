@@ -1,0 +1,21 @@
+{
+  "name": "ETS James Fils - Transport de Sable & Gravier",
+  "short_name": "ETS James Fils",
+  "description": "Service de transport de sable et gravier au Togo",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2c3e50",
+  "theme_color": "#e67e22",
+  "icons": [
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

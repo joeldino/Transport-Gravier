@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de Devis - ETS James Fils</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --primary: #1a2634;
+            --secondary: #f0932b;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --light: #ecf0f1;
+            --dark: #0f1a24;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 70px;
+            width: auto;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo-text span {
+            color: #f0932b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav ul li a.active {
+            color: white;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+        }
+
+        nav ul li a.btn {
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            padding: 10px 25px;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+        }
+
+        nav ul li a.btn:hover {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(240, 147, 43, 0.4);
+        }
+
+        /* Style pour le bouton Admin */
+        #adminLink {
+            background: transparent !important;
+            border: 2px solid rgba(255,255,255,0.3) !important;
+            padding: 8px 20px !important;
+            margin-left: 5px;
+        }
+
+        #adminLink:hover {
+            background: rgba(255,255,255,0.1) !important;
+            border-color: #f0932b !important;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn i {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* ========== WHATSAPP FLOAT BUTTON ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+        }
+
+        .wat-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .wat-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .breadcrumb li {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .breadcrumb li a {
+            color: #f0932b;
+            text-decoration: none;
+        }
+
+        .breadcrumb li a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========== SECTION TITLE ========== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1a2634;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(240, 147, 43, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f0932b;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #f0932b;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240,147,43,0.3);
+        }
+
+        /* ========== QUOTE FORM SECTION ========== */
+        #quote-form {
+            padding: 80px 0;
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .form-instructions {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .instructions-list {
+            margin: 30px 0;
+        }
+        
+        .instruction {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .instruction-number {
+            background-color: var(--secondary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .instruction-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+        }
+        
+        .instruction-content p {
+            margin: 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .direct-contact {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+        }
+        
+        .direct-contact h4 {
+            color: white;
+            margin-bottom: 10px;
+        }
+        
+        .direct-contact p {
+            margin-bottom: 10px;
+            color: #ecf0f1;
+        }
+        
+        .phone-numbers p {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .phone-numbers a {
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .phone-numbers a:hover {
+            color: var(--secondary);
+        }
+        
+        .form-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(240,147,43,0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-submit {
+            margin-top: 30px;
+        }
+        
+        .form-submit .btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* ========== MY QUOTES SECTION ========== */
+        .my-quotes-section {
+            margin: 80px 0;
+            background-color: #f9f9f9;
+            padding: 60px 0;
+        }
+
+        .my-quotes-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quote-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--secondary);
+            transition: var(--transition);
+        }
+
+        .quote-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .quote-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .quote-id {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .quote-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .quote-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .quote-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .detail-item {
+            margin-bottom: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-weight: 500;
+        }
+
+        .no-quotes-message {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray);
+            background: white;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .view-quote-btn {
+            margin-top: 15px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .view-quote-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240,147,43,0.3);
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .contact-phone {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .phone-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+        }
+
+        .phone-item i {
+            font-size: 1.5rem;
+            color: #f0932b;
+        }
+
+        .phone-item h4 {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .phone-number {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .phone-number:hover {
+            color: #f0932b;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-logo span {
+            color: #f0932b;
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            margin-bottom: 20px;
+            color: #f0932b;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f0932b;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #f0932b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 5px;
+            }
+            
+            nav ul li a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 100px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 100px);
+                background: linear-gradient(135deg, #1a2634, #0f1a24);
+                padding: 30px 20px;
+                transition: all 0.4s ease;
+                z-index: 99;
+                border-right: 2px solid rgba(240, 147, 43, 0.3);
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul li a {
+                display: block;
+                text-align: center;
+                padding: 15px !important;
+                font-size: 1rem;
+                white-space: normal;
+            }
+
+            #adminLink {
+                margin-left: 0 !important;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-content {
+                padding: 25px;
+            }
+
+            .contact-phone {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .phone-item {
+                justify-content: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            .logo-img {
+                height: 50px;
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+
+            .quote-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/22891304061" class="whatsapp-float" target="_blank">
+        <img src="../assets/images/wat.jpg" alt="James" class="wat-img">
+    </a>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="../assets/images/logo.png" alt="ETS James Fils" class="logo-img">
+                <div class="logo-text">ETS <span>James & Fils</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="../index.html">Accueil</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="flotte.html">Notre Flotte</a></li>
+                    <li><a href="tarifs.html">Tarifs</a></li>
+                    <li><a href="zones.html">Zones de Livraison</a></li>
+                    <li><a href="menuiserie.html">Menuiserie</a></li>
+                    <li><a href="devis.html" class="btn active">Devis</a></li>
+                    <li><a href="login.html" id="adminLink">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Demande de Devis</h1>
+            <p>Obtenez un devis personnalisé pour votre projet de construction</p>
+            <ul class="breadcrumb">
+                <li><a href="../index.html">Accueil</a></li>
+                <li>Demande de Devis</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Quote Form Section -->
+    <section id="quote-form">
+        <div class="container">
+            <div class="section-title">
+                <h2>Formulaire de Devis</h2>
+                <p>Remplissez ce formulaire pour recevoir un devis détaillé. Vous pouvez aussi nous appeler directement.</p>
+            </div>
+            
+            <div class="form-container">
+                <div class="form-instructions">
+                    <h3>Comment obtenir un devis?</h3>
+                    <p>Pour obtenir un devis précis, veuillez remplir tous les champs ci-dessous. Nous vous répondrons dans les plus brefs délais.</p>
+                    
+                    <div class="instructions-list">
+                        <div class="instruction">
+                            <div class="instruction-number">1</div>
+                            <div class="instruction-content">
+                                <h4>Remplissez le formulaire</h4>
+                                <p>Fournissez les détails de votre projet</p>
+                            </div>
+                        </div>
+                        
+                        <div class="instruction">
+                            <div class="instruction-number">2</div>
+                            <div class="instruction-content">
+                                <h4>Nous analysons votre demande</h4>
+                                <p>Nous étudions vos besoins et préparons une offre</p>
+                            </div>
+                        </div>
+                        
+                        <div class="instruction">
+                            <div class="instruction-number">3</div>
+                            <div class="instruction-content">
+                                <h4>Recevez votre devis</h4>
+                                <p>Nous vous envoyons un devis détaillé par email ou téléphone</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="direct-contact">
+                        <h4>Contact direct</h4>
+                        <p>Pour une réponse plus rapide, appelez-nous directement:</p>
+                        <div class="phone-numbers">
+                            <p><i class="fas fa-phone"></i> Moov Togo: <a href="tel:+22898844040">+228 98 84 40 40</a></p>
+                            <p><i class="fas fa-phone"></i> Yas Togo: <a href="tel:+22891304061">+228 91 30 40 61</a></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-content">
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <label for="name">Nom complet *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Téléphone *</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="project-type">Type de projet *</label>
+                            <select id="project-type" class="form-control" required>
+                                <option value="">Sélectionnez un type de projet</option>
+                                <option value="construction-maison">Construction maison</option>
+                                <option value="construction-immeuble">Construction immeuble</option>
+                                <option value="route-voirie">Route/Voirie</option>
+                                <option value="terrassement">Terrassement</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="material">Matériau nécessaire *</label>
+                            <select id="material" class="form-control" required>
+                                <option value="">Sélectionnez un matériau</option>
+                                <option value="sable">Sable</option>
+                                <option value="gravier">Gravier</option>
+                                <option value="sable-gravier">Sable et Gravier</option>
+                                <option value="autre-materiau">Autre matériau</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="quantity">Quantité (tonnes) *</label>
+                                <input type="number" id="quantity" class="form-control" min="1" max="1000" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="truck-type">Type de camion *</label>
+                                <select id="truck-type" class="form-control" required>
+                                    <option value="">Sélectionnez un camion</option>
+                                    <option value="6-roues">Camion 6 roues (10 tonnes max)</option>
+                                    <option value="10-roues">Camion 10 roues (20 tonnes max)</option>
+                                    <option value="12-roues">Camion 12 roues (30 tonnes max)</option>
+                                    <option value="indifferent">Je ne sais pas / À déterminer</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="delivery-address">Adresse de livraison *</label>
+                            <input type="text" id="delivery-address" class="form-control" required placeholder="Quartier, rue, repères...">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="delivery-date">Date de livraison souhaitée</label>
+                                <input type="date" id="delivery-date" class="form-control">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="urgency">Urgence</label>
+                                <select id="urgency" class="form-control">
+                                    <option value="normal">Normale (3-5 jours)</option>
+                                    <option value="urgent">Urgente (1-2 jours)</option>
+                                    <option value="express">Express (24 heures)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Détails supplémentaires</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="Précisez vos besoins, contraintes particulières, accès au chantier..."></textarea>
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="btn btn-primary">Envoyer la demande via WhatsApp</button>
+                            <p class="form-note">* Champs obligatoires. Nous vous contacterons dans les 24 heures.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section pour voir ses propres devis -->
+    <section class="my-quotes-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mes Demandes de Devis</h2>
+                <p>Consultez l'état de vos demandes de devis précédentes</p>
+            </div>
+            
+            <div class="my-quotes-container" id="myQuotesContainer">
+                <!-- Les devis de l'utilisateur seront affichés ici -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Besoin d'une réponse rapide?</h2>
+                <p>Appelez-nous directement pour discuter de votre projet et obtenir un devis immédiat</p>
+                <div class="contact-phone">
+                    <div class="phone-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Moov Togo</h4>
+                            <a href="tel:+22898844040" class="phone-number">+228 98 84 40 40</a>
+                        </div>
+                    </div>
+                    <div class="phone-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Yas Togo</h4>
+                            <a href="tel:+22891304061" class="phone-number">+228 91 30 40 61</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">ETS <span>James & Fils</span></div>
+                    <p>Spécialiste du transport de sable et gravier au Togo depuis plus de 10 ans.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="../index.html">Accueil</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="flotte.html">Notre Flotte</a></li>
+                        <li><a href="tarifs.html">Tarifs</a></li>
+                        <li><a href="zones.html">Zones de Livraison</a></li>
+                        <li><a href="menuiserie.html">Menuiserie</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone-alt"></i> Moov: <a href="tel:+22898844040">+228 98 84 40 40</a></p>
+                    <p><i class="fas fa-phone-alt"></i> Yas: <a href="tel:+22891304061">+228 91 30 40 61</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Lomé (Alogavi), Togo.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 ETS James Fils - Transport de sable et gravier. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== FONCTIONS UTILITAIRES ==========
+        function getProjectTypeLabel(value) {
+            const labels = {
+                'construction-maison': 'Construction maison',
+                'construction-immeuble': 'Construction immeuble',
+                'route-voirie': 'Route/Voirie',
+                'terrassement': 'Terrassement',
+                'autre': 'Autre'
+            };
+            return labels[value] || value;
+        }
+
+        function getMaterialLabel(value) {
+            const labels = {
+                'sable': 'Sable',
+                'gravier': 'Gravier',
+                'sable-gravier': 'Sable et Gravier',
+                'autre-materiau': 'Autre matériau'
+            };
+            return labels[value] || value;
+        }
+
+        function getTruckTypeLabel(value) {
+            const labels = {
+                '6-roues': 'Camion 6 roues (10 tonnes max)',
+                '10-roues': 'Camion 10 roues (20 tonnes max)',
+                '12-roues': 'Camion 12 roues (30 tonnes max)',
+                'indifferent': 'À déterminer'
+            };
+            return labels[value] || value;
+        }
+
+        function getUrgencyLabel(value) {
+            const labels = {
+                'normal': 'Normale (3-5 jours)',
+                'urgent': 'Urgente (1-2 jours)',
+                'express': 'Express (24 heures)'
+            };
+            return labels[value] || value;
+        }
+
+        function getStatusLabel(value) {
+            const labels = {
+                'pending': 'En attente',
+                'approved': 'Approuvé',
+                'rejected': 'Rejeté'
+            };
+            return labels[value] || value;
+        }
+
+        function getStatusClass(value) {
+            const classes = {
+                'pending': 'status-pending',
+                'approved': 'status-approved',
+                'rejected': 'status-rejected'
+            };
+            return classes[value] || '';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'Date inconnue';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('fr-FR', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric'
+            });
+        }
+
+        // ========== AFFICHAGE DES DEVIS ==========
+        function renderUserQuotes() {
+            const container = document.getElementById('myQuotesContainer');
+            let quotes = JSON.parse(localStorage.getItem('quotes')) || [];
+            
+            // Trier les devis par date (du plus récent au plus ancien)
+            quotes.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (quotes.length === 0) {
+                container.innerHTML = `
+                    <div class="no-quotes-message">
+                        <i class="fas fa-file-alt fa-3x" style="color: #ddd; margin-bottom: 20px;"></i>
+                        <h3>Aucune demande de devis</h3>
+                        <p>Vous n'avez pas encore soumis de demande de devis.</p>
+                        <p>Remplissez le formulaire ci-dessus pour faire votre première demande.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = quotes.map(quote => `
+                <div class="quote-card">
+                    <div class="quote-card-header">
+                        <div>
+                            <div class="quote-id">Demande #${quote.id.toString().slice(-6)}</div>
+                            <div class="quote-date">Soumis le: ${formatDate(quote.date)}</div>
+                        </div>
+                        <span class="quote-status ${getStatusClass(quote.status)}">
+                            ${getStatusLabel(quote.status)}
+                        </span>
+                    </div>
+                    
+                    <div class="quote-details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">Nom</div>
+                            <div class="detail-value">${quote.name}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Téléphone</div>
+                            <div class="detail-value">${quote.phone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Type de projet</div>
+                            <div class="detail-value">${getProjectTypeLabel(quote.projectType)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Matériau</div>
+                            <div class="detail-value">${getMaterialLabel(quote.material)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Quantité</div>
+                            <div class="detail-value">${quote.quantity} tonnes</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Adresse</div>
+                            <div class="detail-value">${quote.deliveryAddress}</div>
+                        </div>
+                    </div>
+                    
+                    ${quote.message ? `
+                        <div class="detail-item">
+                            <div class="detail-label">Message</div>
+                            <div class="detail-value">${quote.message.substring(0, 50)}${quote.message.length > 50 ? '...' : ''}</div>
+                        </div>
+                    ` : ''}
+                    
+                    <button class="view-quote-btn" onclick='viewQuoteDetails(${JSON.stringify(quote).replace(/'/g, "\\'")})'>
+                        <i class="fas fa-eye"></i> Voir les détails complets
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // ========== VOIR LES DÉTAILS D'UN DEVIS ==========
+        function viewQuoteDetails(quote) {
+            const details = `
+DÉTAILS COMPLETS DE LA DEMANDE #${quote.id.toString().slice(-6)}
+
+INFORMATIONS PERSONNELLES
+-------------------------
+Nom: ${quote.name}
+Téléphone: ${quote.phone}
+Email: ${quote.email || 'Non fourni'}
+
+DÉTAILS DU PROJET
+-----------------
+Type de projet: ${getProjectTypeLabel(quote.projectType)}
+Matériau: ${getMaterialLabel(quote.material)}
+Quantité: ${quote.quantity} tonnes
+Type de camion: ${getTruckTypeLabel(quote.truckType)}
+Adresse de livraison: ${quote.deliveryAddress}
+Date souhaitée: ${quote.deliveryDate || 'Non spécifiée'}
+Urgence: ${getUrgencyLabel(quote.urgency)}
+
+STATUT
+------
+Statut: ${getStatusLabel(quote.status)}
+Date de demande: ${formatDate(quote.date)}
+
+${quote.message ? `MESSAGE: ${quote.message}` : 'Aucun message supplémentaire'}
+
+CONTACT
+-------
+Pour toute modification, contactez-nous:
+📞 ${quote.phone}
+📱 WhatsApp: https://wa.me/22891304061
+            `;
+            
+            alert(details);
+        }
+
+        // ========== CONFIGURATION DU FORMULAIRE WHATSAPP ==========
+        function setupFormWhatsApp() {
+            const form = document.getElementById('quoteForm');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Récupérer les données du formulaire
+                const formData = {
+                    id: Date.now(),
+                    name: document.getElementById('name').value,
+                    phone: document.getElementById('phone').value,
+                    email: document.getElementById('email').value,
+                    projectType: document.getElementById('project-type').value,
+                    material: document.getElementById('material').value,
+                    quantity: document.getElementById('quantity').value,
+                    truckType: document.getElementById('truck-type').value,
+                    deliveryAddress: document.getElementById('delivery-address').value,
+                    deliveryDate: document.getElementById('delivery-date').value,
+                    urgency: document.getElementById('urgency').value,
+                    message: document.getElementById('message').value,
+                    status: 'pending',
+                    date: new Date().toISOString()
+                };
+                
+                // Charger les devis existants
+                let quotes = JSON.parse(localStorage.getItem('quotes')) || [];
+                
+                // Ajouter le nouveau devis
+                quotes.push(formData);
+                localStorage.setItem('quotes', JSON.stringify(quotes));
+                
+                // Construire le message WhatsApp
+                const whatsappMessage = `*NOUVELLE DEMANDE DE DEVIS - ETS James & Fils*%0A%0A` +
+                    `*Nom:* ${formData.name}%0A` +
+                    `*Téléphone:* ${formData.phone}%0A` +
+                    `*Email:* ${formData.email || 'Non fourni'}%0A%0A` +
+                    `*Type de projet:* ${getProjectTypeLabel(formData.projectType)}%0A` +
+                    `*Matériau:* ${getMaterialLabel(formData.material)}%0A` +
+                    `*Quantité:* ${formData.quantity} tonnes%0A` +
+                    `*Type de camion:* ${getTruckTypeLabel(formData.truckType)}%0A` +
+                    `*Adresse de livraison:* ${formData.deliveryAddress}%0A` +
+                    `*Date souhaitée:* ${formData.deliveryDate || 'Non spécifiée'}%0A` +
+                    `*Urgence:* ${getUrgencyLabel(formData.urgency)}%0A%0A` +
+                    `*Détails:* ${formData.message || 'Aucun détail supplémentaire'}`;
+                
+                // Ouvrir WhatsApp
+                const whatsappUrl = `https://wa.me/22891304061?text=${whatsappMessage}`;
+                window.open(whatsappUrl, '_blank');
+                
+                // Réinitialiser le formulaire
+                form.reset();
+                
+                // Mettre à jour l'affichage des devis
+                renderUserQuotes();
+                
+                // Afficher un message de confirmation
+                alert('✅ Demande envoyée avec succès!\n\n' +
+                      'Vous allez être redirigé vers WhatsApp.\n' +
+                      'Votre demande a été enregistrée.\n' +
+                      'Vous pouvez suivre son statut dans la section "Mes Demandes de Devis".');
+            });
+        }
+
+        // ========== MENU MOBILE ==========
+        function setupMobileMenu() {
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                document.getElementById('mainNav').classList.toggle('active');
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    document.getElementById('mainNav').classList.remove('active');
+                });
+            });
+        }
+
+        // ========== PAGE ACTIVE ==========
+        function setActivePage() {
+            const currentPage = window.location.pathname.split('/').pop() || 'devis.html';
+            document.querySelectorAll('nav a').forEach(link => {
+                const href = link.getAttribute('href').split('/').pop();
+                if (href === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // ========== DONNÉES DE DÉMONSTRATION ==========
+        function addDemoData() {
+            const quotes = JSON.parse(localStorage.getItem('quotes')) || [];
+            if (quotes.length === 0) {
+                const demoQuotes = [
+                    {
+                        id: Date.now() - 86400000,
+                        name: "Jean Dupont",
+                        phone: "+22890123456",
+                        email: "jean@example.com",
+                        projectType: "construction-maison",
+                        material: "sable",
+                        quantity: 20,
+                        truckType: "10-roues",
+                        deliveryAddress: "Lomé, Quartier Agoè",
+                        deliveryDate: "2024-01-15",
+                        urgency: "normal",
+                        message: "Besoin pour fondations maison",
+                        status: "approved",
+                        date: new Date(Date.now() - 86400000).toISOString()
+                    },
+                    {
+                        id: Date.now() - 172800000,
+                        name: "Marie Koné",
+                        phone: "+22892123456",
+                        email: "marie@example.com",
+                        projectType: "route-voirie",
+                        material: "gravier",
+                        quantity: 50,
+                        truckType: "12-roues",
+                        deliveryAddress: "Kpalimé, Centre-ville",
+                        deliveryDate: "2024-01-20",
+                        urgency: "urgent",
+                        message: "Projet municipal urgent",
+                        status: "pending",
+                        date: new Date(Date.now() - 172800000).toISOString()
+                    }
+                ];
+                localStorage.setItem('quotes', JSON.stringify(demoQuotes));
+            }
+        }
+
+        // ========== INITIALISATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            setupMobileMenu();
+            setActivePage();
+            addDemoData();
+            setupFormWhatsApp();
+            renderUserQuotes();
+        });
+    </script>
+</body>
+</html>

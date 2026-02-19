@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETS James Fils - Transport de Sable & Gravier</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== VARIABLES ========== */
+        :root {
+            --primary: #1a2634;
+            --secondary: #f0932b;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+            --light: #ecf0f1;
+            --dark: #0f1a24;
+            --gray: #7f8c8d;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER & NAVIGATION ========== */
+        header {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            height: 70px;  /* Agrandi de 50px à 70px */
+            width: auto;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.8rem;  /* Agrandi */
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .logo-text span {
+            color: #f0932b;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+            align-items: center;
+        }
+
+        nav ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 10px 18px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        nav ul li a.active {
+            color: white;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+        }
+
+        nav ul li a.btn {
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            padding: 10px 25px;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+        }
+
+        nav ul li a.btn:hover {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(240, 147, 43, 0.4);
+        }
+
+        /* Style pour le bouton Admin */
+        .admin-link {
+            background: transparent !important;
+            border: 2px solid rgba(255,255,255,0.3) !important;
+            padding: 8px 20px !important;
+            margin-left: 5px;
+        }
+
+        .admin-link:hover {
+            background: rgba(255,255,255,0.1) !important;
+            border-color: #f0932b !important;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn i {
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        /* ========== WHATSAPP FLOAT BUTTON ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+        }
+
+        .wat-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .wat-img:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('assets/images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 150px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .hero-btns .btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+        }
+
+        /* ========== BUTTONS ========== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(240, 147, 43, 0.3);
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(240, 147, 43, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f0932b;
+            color: white;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #f0932b;
+            color: white;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #f0932b, #e67e22);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240,147,43,0.3);
+        }
+
+        /* ========== SECTION TITLE ========== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #1a2634;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ========== SERVICES SECTION ========== */
+        section {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .service-content p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        /* ========== FLEET SECTION ========== */
+        .fleet-slider {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .fleet-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fleet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .fleet-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .fleet-info {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fleet-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .fleet-info p {
+            color: var(--gray);
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .fleet-specs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .spec {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .spec i {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .spec p {
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta-section {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .contact-phone {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .phone-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 25px;
+            border-radius: 50px;
+        }
+
+        .phone-item i {
+            font-size: 1.5rem;
+            color: #f0932b;
+        }
+
+        .phone-item h4 {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .phone-number {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .phone-number:hover {
+            color: #f0932b;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* ========== UTILITIES ========== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-40 {
+            margin-top: 40px;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: linear-gradient(135deg, #1a2634, #0f1a24);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-logo span {
+            color: #f0932b;
+        }
+
+        .footer-about p {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-links h4,
+        .footer-contact h4 {
+            margin-bottom: 20px;
+            color: #f0932b;
+            font-size: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: #f0932b;
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.8;
+        }
+
+        .footer-contact a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-contact a:hover {
+            color: #f0932b;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 5px;
+            }
+            
+            nav ul li a {
+                padding: 8px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 100px;  /* Ajusté pour le logo plus grand */
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 100px);
+                background: linear-gradient(135deg, #1a2634, #0f1a24);
+                padding: 30px 20px;
+                transition: all 0.4s ease;
+                z-index: 99;
+                border-right: 2px solid rgba(240, 147, 43, 0.3);
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul li a {
+                display: block;
+                text-align: center;
+                padding: 15px !important;
+                font-size: 1rem;
+                white-space: normal;
+            }
+
+            .admin-link {
+                margin-left: 0 !important;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .fleet-slider {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-phone {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .phone-item {
+                justify-content: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-contact p {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 100px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-content h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .logo-img {
+                height: 50px;  /* Réduit sur mobile */
+            }
+
+            .logo-text {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/22891304061" class="whatsapp-float" target="_blank">
+        <img src="assets/images/wat.jpg" alt="James" class="wat-img">
+    </a>
+
+    <!-- Header & Navigation (AVEC BOUTON ADMIN) -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="ETS James Fils" class="logo-img">
+                <div class="logo-text">ETS <span>James & Fils</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="index.html" class="active">Accueil</a></li>
+                    <li><a href="pages/services.html">Services</a></li>
+                    <li><a href="pages/flotte.html">Notre Flotte</a></li>
+                    <li><a href="pages/tarifs.html">Tarifs</a></li>
+                    <li><a href="pages/zones.html">Zones de Livraison</a></li>
+                    <li><a href="pages/menuiserie.html">Menuiserie</a></li>
+                    <li><a href="pages/devis.html" class="btn">Devis</a></li>
+                    <li><a href="pages/login.html" class="admin-link">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Transport de Sable & Gravier</h1>
+            <p>Expertise et fiabilité pour tous vos projets de construction au Togo. Nous livrons rapidement et efficacement sur tous vos chantiers.</p>
+            <div class="hero-btns">
+                <a href="pages/contact.html" class="btn">Contactez-nous</a>
+                <a href="pages/devis.html" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section id="services-preview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services</h2>
+                <p>Nous fournissons une gamme complète de services de transport pour vos projets de construction.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <img src="assets/images/sable.jpg" alt="Transport de sable" class="service-img">
+                    <div class="service-content">
+                        <h3>Transport de Sable</h3>
+                        <p>Livraison de sable de qualité pour tous vos travaux de construction, maçonnerie et finition.</p>
+                        <a href="pages/services.html#sable" class="btn-small">En savoir plus</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="assets/images/gravier.jpg" alt="Transport de gravier" class="service-img">
+                    <div class="service-content">
+                        <h3>Transport de Gravier</h3>
+                        <p>Gravier de différentes granulométries pour vos fondations, routes et travaux de terrassement.</p>
+                        <a href="pages/services.html#gravier" class="btn-small">En savoir plus</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <img src="assets/images/camion 12 roues.jpg" alt="Transport en vrac" class="service-img">
+                    <div class="service-content">
+                        <h3>Transport en Vrac</h3>
+                        <p>Solutions de transport en vrac pour les matériaux de construction de toute nature.</p>
+                        <a href="pages/services.html#vrac" class="btn-small">En savoir plus</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-40">
+                <a href="pages/services.html" class="btn btn-primary">Voir tous nos services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Preview -->
+    <section id="flotte-preview" class="bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Flotte</h2>
+                <p>Une gamme variée de camions adaptés à tous vos besoins de transport.</p>
+            </div>
+            
+            <div class="fleet-slider">
+                <div class="fleet-card">
+                    <img src="assets/images/camion 6 roues.jpg" alt="Camion 6 roues" class="fleet-img">
+                    <div class="fleet-info">
+                        <h3>Camion 6 Roues</h3>
+                        <p>Idéal pour les petites livraisons et les chantiers difficiles d'accès. Capacité: 10 tonnes.</p>
+                        <div class="fleet-specs">
+                            <div class="spec">
+                                <i class="fas fa-weight-hanging"></i>
+                                <p>10 tonnes</p>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-road"></i>
+                                <p>Tout terrain</p>
+                            </div>
+                        </div>
+                        <a href="pages/flotte.html#6-roues" class="btn-small">Détails</a>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <img src="assets/images/camion 10 roues.jpg" alt="Camion 10 roues" class="fleet-img">
+                    <div class="fleet-info">
+                        <h3>Camion 10 Roues</h3>
+                        <p>Parfait pour les livraisons moyennes. Capacité: 20 tonnes. Équipé pour les longues distances.</p>
+                        <div class="fleet-specs">
+                            <div class="spec">
+                                <i class="fas fa-weight-hanging"></i>
+                                <p>20 tonnes</p>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-road"></i>
+                                <p>Longue distance</p>
+                            </div>
+                        </div>
+                        <a href="pages/flotte.html#10-roues" class="btn-small">Détails</a>
+                    </div>
+                </div>
+                
+                <div class="fleet-card">
+                    <img src="assets/images/camion 12 roues.jpg" alt="Camion 12 roues" class="fleet-img">
+                    <div class="fleet-info">
+                        <h3>Camion 12 Roues</h3>
+                        <p>Pour les gros volumes. Capacité: 30 tonnes. Solution parfaite pour les grands chantiers.</p>
+                        <div class="fleet-specs">
+                            <div class="spec">
+                                <i class="fas fa-weight-hanging"></i>
+                                <p>30 tonnes</p>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-road"></i>
+                                <p>Grands chantiers</p>
+                            </div>
+                        </div>
+                        <a href="pages/flotte.html#12-roues" class="btn-small">Détails</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-40">
+                <a href="pages/flotte.html" class="btn btn-primary">Voir toute notre flotte</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Besoin de sable ou gravier pour votre chantier?</h2>
+                <p>Contactez-nous directement par téléphone pour une réponse rapide</p>
+                <div class="contact-phone">
+                    <div class="phone-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Moov Togo</h4>
+                            <a href="tel:+22898844040" class="phone-number">+228 98 84 40 40</a>
+                        </div>
+                    </div>
+                    <div class="phone-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Yas Togo</h4>
+                            <a href="tel:+22891304061" class="phone-number">+228 91 30 40 61</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="pages/contact.html" class="btn btn-primary">Nous contacter</a>
+                    <a href="pages/devis.html" class="btn btn-outline">Demander un devis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">ETS <span>James & Fils</span></div>
+                    <p>Spécialiste du transport de sable et gravier au Togo depuis plus de 10 ans. Nous fournissons des services fiables et rapides pour tous vos projets de construction.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Liens rapides</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="pages/services.html">Services</a></li>
+                        <li><a href="pages/flotte.html">Notre Flotte</a></li>
+                        <li><a href="pages/tarifs.html">Tarifs</a></li>
+                        <li><a href="pages/zones.html">Zones de Livraison</a></li>
+                        <li><a href="pages/menuiserie.html">Menuiserie</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-phone-alt"></i> Moov: <a href="tel:+22898844040">+228 98 84 40 40</a></p>
+                    <p><i class="fas fa-phone-alt"></i> Yas: <a href="tel:+22891304061">+228 91 30 40 61</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Lomé (Alogavi), Togo.</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 ETS James & Fils - Transport de sable et gravier. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Fermer le menu quand on clique sur un lien
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mainNav').classList.remove('active');
+            });
+        });
+
+        // Détecter la page active
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('nav a').forEach(link => {
+            const href = link.getAttribute('href').split('/').pop();
+            if (href === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
